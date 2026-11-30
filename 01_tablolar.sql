@@ -1,14 +1,7 @@
--- =====================================================
--- Akıllı Filo Takibi ve Öngörücü Bakım
--- 01_tablolar.sql  (MySQL 8.0+ / MySQL Workbench)
--- Tüm tablolar 3NF. PK, FK, UNIQUE ve CHECK kısıtları tanımlı.
--- =====================================================
-
 DROP DATABASE IF EXISTS filo_takip;
 CREATE DATABASE filo_takip CHARACTER SET utf8mb4 COLLATE utf8mb4_turkish_ci;
 USE filo_takip;
 
--- 1) Marka / Model
 CREATE TABLE marka_model (
     model_id   INT AUTO_INCREMENT PRIMARY KEY,
     marka      VARCHAR(50) NOT NULL,
@@ -16,7 +9,6 @@ CREATE TABLE marka_model (
     CONSTRAINT uq_marka_model UNIQUE (marka, model)
 );
 
--- 2) Araç
 CREATE TABLE arac (
     arac_id     INT AUTO_INCREMENT PRIMARY KEY,
     plaka       VARCHAR(12) NOT NULL,
@@ -27,7 +19,6 @@ CREATE TABLE arac (
     CONSTRAINT fk_arac_model FOREIGN KEY (model_id) REFERENCES marka_model(model_id)
 );
 
--- 3) Sürücü
 CREATE TABLE surucu (
     surucu_id  INT AUTO_INCREMENT PRIMARY KEY,
     ad         VARCHAR(50) NOT NULL,
@@ -37,7 +28,6 @@ CREATE TABLE surucu (
     CONSTRAINT uq_surucu_ehliyet UNIQUE (ehliyet_no)
 );
 
--- 4) Görev (Araç - Sürücü arasındaki N-N ilişkiyi çözen tablo)
 CREATE TABLE gorev (
     gorev_id    INT AUTO_INCREMENT PRIMARY KEY,
     arac_id     INT NOT NULL,
@@ -49,7 +39,6 @@ CREATE TABLE gorev (
     CONSTRAINT fk_gorev_surucu FOREIGN KEY (surucu_id) REFERENCES surucu(surucu_id)
 );
 
--- 5) Arıza kodu
 CREATE TABLE ariza_kodu (
     ariza_kodu_id  INT AUTO_INCREMENT PRIMARY KEY,
     kod            VARCHAR(10) NOT NULL,
@@ -59,8 +48,6 @@ CREATE TABLE ariza_kodu (
     CONSTRAINT ck_ariza_onem CHECK (onem_derecesi BETWEEN 1 AND 3)
 );
 
--- 6) Telematik ölçüm (sensör verisi, simüle edilecek)
---    Araç ve sürücü bilgisi gorev_id üzerinden bulunur (tekrar yok -> 3NF)
 CREATE TABLE telematik_olcum (
     olcum_id         BIGINT AUTO_INCREMENT PRIMARY KEY,
     gorev_id         INT NOT NULL,
@@ -77,7 +64,6 @@ CREATE TABLE telematik_olcum (
     CONSTRAINT fk_olcum_gorev FOREIGN KEY (gorev_id) REFERENCES gorev(gorev_id)
 );
 
--- 7) Uyarı (eşik aşımında trigger ile otomatik oluşur)
 CREATE TABLE uyari (
     uyari_id        INT AUTO_INCREMENT PRIMARY KEY,
     olcum_id        BIGINT NOT NULL,
@@ -89,14 +75,12 @@ CREATE TABLE uyari (
     CONSTRAINT fk_uyari_ariza FOREIGN KEY (ariza_kodu_id) REFERENCES ariza_kodu(ariza_kodu_id)
 );
 
--- 8) Servis
 CREATE TABLE servis (
     servis_id  INT AUTO_INCREMENT PRIMARY KEY,
     ad         VARCHAR(100) NOT NULL,
     sehir      VARCHAR(50) NOT NULL
 );
 
--- 9) Bakım
 CREATE TABLE bakim (
     bakim_id      INT AUTO_INCREMENT PRIMARY KEY,
     arac_id       INT NOT NULL,
@@ -111,7 +95,6 @@ CREATE TABLE bakim (
     CONSTRAINT fk_bakim_servis FOREIGN KEY (servis_id) REFERENCES servis(servis_id)
 );
 
--- 10) Yakıt alımı (araç ve sürücü gorev_id üzerinden bulunur)
 CREATE TABLE yakit_alimi (
     yakit_id   INT AUTO_INCREMENT PRIMARY KEY,
     gorev_id   INT NOT NULL,
@@ -123,9 +106,6 @@ CREATE TABLE yakit_alimi (
     CONSTRAINT fk_yakit_gorev FOREIGN KEY (gorev_id) REFERENCES gorev(gorev_id)
 );
 
--- =====================================================
--- TRIGGER: motor sıcaklığı 110 °C'yi aşarsa otomatik uyarı
--- =====================================================
 DELIMITER //
 CREATE TRIGGER trg_kritik_sicaklik
 AFTER INSERT ON telematik_olcum
