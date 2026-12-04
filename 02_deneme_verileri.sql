@@ -1,7 +1,7 @@
 USE filo_takip;
 
 INSERT INTO marka_model (marka, model) VALUES
-('BMW',     'Transit'),
+('Ford',     'Transit'),
 ('Fiat',     'Doblo'),
 ('Renault',  'Clio'),
 ('Mercedes', 'Sprinter'),
@@ -86,7 +86,7 @@ SELECT g.gorev_id, DATE_ADD(g.baslangic, INTERVAL 22 HOUR),
 FROM gorev g;
 
 DELIMITER //
-CREATE PROCEDURE sp_sahte_olcum()
+CREATE PROCEDURE sp_deneme_olcum()
 BEGIN
     DECLARE g INT DEFAULT 1;
     DECLARE n INT;
@@ -99,7 +99,8 @@ BEGIN
 
     WHILE g <= 10 DO
         SELECT baslangic INTO v_baslangic FROM gorev WHERE gorev_id = g;
-        SET v_km = 20000 + g * 7000;
+        SELECT MAX(bakim_km) INTO v_km FROM bakim WHERE arac_id = g;
+        SET v_km = v_km + 2000 + 3000 * (g MOD 4);
         SET n = 1;
 
         WHILE n <= 30 DO
@@ -128,8 +129,8 @@ BEGIN
 END//
 DELIMITER ;
 
-CALL sp_sahte_olcum();
-DROP PROCEDURE sp_sahte_olcum;
+CALL sp_deneme_olcum();
+DROP PROCEDURE sp_deneme_olcum;
 
 INSERT INTO uyari (olcum_id, ariza_kodu_id, uyari_tipi, mesaj)
 SELECT olcum_id, 1 + (olcum_id MOD 6), 'ARIZA_KODU', 'Arıza kodu algılandı'
