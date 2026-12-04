@@ -137,6 +137,14 @@ SELECT olcum_id, 1 + (olcum_id MOD 6), 'ARIZA_KODU', 'Arıza kodu algılandı'
 FROM telematik_olcum
 WHERE olcum_id MOD 37 = 0;
 
+INSERT INTO uyari (olcum_id, ariza_kodu_id, uyari_tipi, mesaj)
+SELECT olcum_id, 1, 'ARIZA_KODU', 'Arıza kodu algılandı'
+FROM telematik_olcum
+WHERE gorev_id = 1 AND olcum_id MOD 10 = 0;
+
+INSERT INTO arac (plaka, model_id, model_yili)
+VALUES ('34 FLT 111', 3, 2024);
+
 SELECT 'marka_model' AS tablo, COUNT(*) AS kayit FROM marka_model
 UNION ALL SELECT 'arac',            COUNT(*) FROM arac
 UNION ALL SELECT 'surucu',          COUNT(*) FROM surucu
