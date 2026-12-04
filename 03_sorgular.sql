@@ -1,6 +1,5 @@
 USE filo_takip;
 
-USE filo_takip;
 -- 1. Son bakimdan beri 10.000 km geçen araçlar
 SELECT
 a.plaka,
@@ -21,7 +20,7 @@ SELECT MAX(t2.olcum_zamani)
 FROM gorev g2
 JOIN telematik_olcum t2
 ON g2.gorev_id = t2.gorev_id
-WHERE g2.arac_id
+WHERE g2.arac_id = g.arac_id
 )
 )son_olcum ON a.arac_id = son_olcum.arac_id
 
@@ -119,7 +118,7 @@ GROUP BY a.arac_id, a.plaka, mm.marka, mm.model
 ORDER BY kritik_uyari_sayisi DESC;
 
 -- 7. Servis bazinda ortalama bakim maliyeti
- 
+
  SELECT
  s.ad AS servis_adi,
  s.sehir,
@@ -129,9 +128,9 @@ ORDER BY kritik_uyari_sayisi DESC;
  JOIN  bakim b ON s.servis_id = b.servis_id
  GROUP BY s.servis_id, s.ad,s.sehir
  ORDER BY ortalama_bakim_maliyeti DESC;
- 
+
  -- 8. Hic uyari almamis araclar
- 
+
  SELECT
  a.plaka,
  mm.marka,
@@ -146,4 +145,3 @@ ORDER BY kritik_uyari_sayisi DESC;
  WHERE g.arac_id = a.arac_id
  )
  ORDER BY a.plaka;
- 
