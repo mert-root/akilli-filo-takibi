@@ -1,6 +1,5 @@
 USE filo_takip;
 
--- 1. Son bakimdan beri 10.000 km geçen araçlar
 SELECT
 a.plaka,
 mm.marka,
@@ -36,7 +35,6 @@ WHERE b2.arac_id = b1.arac_id
 
 WHERE son_olcum.km - son_bakim.bakim_km >= 10000;
 
--- 2. En cok yakit alan 5 arac
 
 SELECT
 a.plaka,
@@ -51,7 +49,6 @@ GROUP BY a.arac_id, a.plaka, mm.marka, mm.model
 ORDER BY toplam_yakit_litresi DESC
 LIMIT 5;
 
--- 3. Surucu basina ani fren sayisi (3'ten fazla olanlar)
 
 SELECT 
 s.surucu_id,
@@ -66,7 +63,6 @@ GROUP BY s.surucu_id, s.ad, s.soyad
 HAVING COUNT(*) > 3
 ORDER BY ani_fren_sayisi DESC;
 
--- 4. Toplam bakim maliyeti en yüksek araclar
 
 SELECT
 a.plaka,
@@ -79,7 +75,6 @@ JOIN bakim b ON a.arac_id = b.arac_id
 GROUP BY a.arac_id, a.plaka, mm.marka, mm.model
 ORDER BY toplam_bakim_maliyeti DESC;
 
--- 5. Ayni ariza kodu 2 veya daha fazl gorulen araclar
 
 SELECT 
 a.plaka,
@@ -100,7 +95,6 @@ ak.ariza_kodu_id, ak.kod,ak.aciklama
 HAVING COUNT(*) >= 2
 ORDER BY ariza_sayisi DESC;
 
--- 6. Arac bazinda kritik sicaklik uyari sayisi
 
 SELECT
 a.plaka,
@@ -117,7 +111,6 @@ AND u.uyari_tipi = 'MOTOR_SICAKLIGI'
 GROUP BY a.arac_id, a.plaka, mm.marka, mm.model
 ORDER BY kritik_uyari_sayisi DESC;
 
--- 7. Servis bazinda ortalama bakim maliyeti
 
  SELECT
  s.ad AS servis_adi,
@@ -128,8 +121,6 @@ ORDER BY kritik_uyari_sayisi DESC;
  JOIN  bakim b ON s.servis_id = b.servis_id
  GROUP BY s.servis_id, s.ad,s.sehir
  ORDER BY ortalama_bakim_maliyeti DESC;
-
- -- 8. Hic uyari almamis araclar
 
  SELECT
  a.plaka,
