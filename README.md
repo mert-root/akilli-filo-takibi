@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/36347461/README.md)
 # Akıllı Filo Takibi ve Öngörücü Bakım – MySQL Veri Tabanı Projesi
 
 Doğuş Üniversitesi Meslek Yüksekokulu – Bilgisayar Programcılığı  
