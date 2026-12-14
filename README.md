@@ -3,6 +3,16 @@
 ## Proje Hakkında
 Klasik araç takip otomasyonlarının aksine, IoT/telematik sensör verilerini (kilometre, hız, motor sıcaklığı, yakıt seviyesi, ani fren) işleyen ilişkisel bir veri tabanıdır. Motor sıcaklığı 110 °C'yi aşınca **trigger** otomatik uyarı üretir; bakım zamanı, riskli sürücü ve maliyet analizleri **8 SQL sorgusu** ve **2 view** ile raporlanır.
 
+## Kullanılan Teknolojiler ve Diller
+
+![MySQL](https://img.shields.io/badge/MySQL-8.0+-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-DDL%20%7C%20DML%20%7C%20Triggers-CC2927?style=for-the-badge&logo=postgresql&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows%20Batch-Otomasyon-0078D6?style=for-the-badge&logo=windows&logoColor=white)
+
+- **Veri Tabanı & Sorgu Dili:** MySQL 8.0+, SQL (DDL, DML, Triggers, Stored Procedures, Views, CHECK/FK/UNIQUE kısıtlamaları)
+- **Tasarım & Araçlar:** MySQL Workbench (`filo_takip.mwb`, ER Diyagramı)
+- **Otomasyon:** Windows Batch (`hizli_calistir.bat`)
+
 ## Veri Tabanı Tasarımı
 - 10 tablo, **3. Normal Form (3NF)**: `marka_model`, `arac`, `surucu`, `gorev`, `telematik_olcum`, `ariza_kodu`, `uyari`, `servis`, `bakim`, `yakit_alimi`
 - PRIMARY KEY, FOREIGN KEY, UNIQUE ve CHECK kısıtlamaları tüm tablolarda tanımlıdır
