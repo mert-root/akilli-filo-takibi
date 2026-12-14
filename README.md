@@ -47,6 +47,5 @@ Gereksinim: **MySQL Server 8.0+** (MySQL Workbench ile birlikte kurulabilir).
 | 5 | Bitişi başlangıçtan önce olan görev (CHECK) | Error 3819 |
 | 6 | 120 °C motor sıcaklığı (TRIGGER) | Otomatik uyarı kaydı |
 
-## Bağlantılar
-- LinkedIn duyurusu: _(bağlantıyı buraya ekleyin)_
-- Proje raporu ve sunum: teslim klasöründe
+## Ek Bağlantılar
+- LinkedIn: https://lnkd.in/p/eEaYHQTD
