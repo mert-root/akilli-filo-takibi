@@ -1,0 +1,4 @@
+*.sql linguist-language=SQL
+*.bat linguist-language=Batchfile
+*.png linguist-vendored
+*.mwb linguist-vendored
