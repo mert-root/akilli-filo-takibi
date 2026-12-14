@@ -1,9 +1,4 @@
-# Akıllı Filo Takibi ve Öngörücü Bakım – MySQL Veri Tabanı Projesi
-
-Doğuş Üniversitesi Meslek Yüksekokulu – Bilgisayar Programcılığı  
-Ders: Veri Tabanı Yönetim Sistemleri · Öğretim Görevlisi: Öğr. Gör. Hasan Balcı
-
-**Ekip:** Naz Kurt (SQL betikleri, sorgular, rapor, sunum) · Mert Demirci (ER diyagramı, veri tabanı modelleme, SQL betikleri)
+# 🚗 Akıllı Filo Takibi ve Öngörücü Bakım – MySQL Veri Tabanı Projesi
 
 ## Proje Hakkında
 Klasik araç takip otomasyonlarının aksine, IoT/telematik sensör verilerini (kilometre, hız, motor sıcaklığı, yakıt seviyesi, ani fren) işleyen ilişkisel bir veri tabanıdır. Motor sıcaklığı 110 °C'yi aşınca **trigger** otomatik uyarı üretir; bakım zamanı, riskli sürücü ve maliyet analizleri **8 SQL sorgusu** ve **2 view** ile raporlanır.
@@ -14,7 +9,6 @@ Klasik araç takip otomasyonlarının aksine, IoT/telematik sensör verilerini (
 - Tetikleyici: `trg_kritik_sicaklik` · Saklı yordam: `sp_deneme_olcum` · View: `v_bakima_girecekler`, `v_kritik_uyarilar`
 
 ## Klasör Yapısı
-```
 ├── 01_veritabani_olustur.sql   Veri tabanı, tablolar, kısıtlamalar, trigger
 ├── 02_deneme_verileri.sql      Örnek veriler + 300 telematik ölçümü (sp_deneme_olcum)
 ├── 03_sorgular.sql             8 analiz / raporlama sorgusu
@@ -25,7 +19,6 @@ Klasik araç takip otomasyonlarının aksine, IoT/telematik sensör verilerini (
 └── ekran_goruntuleri/
     ├── sorgu_sonuclar/         8 sorgunun çıktı görüntüsü
     └── test_sonuclar/          Birim testlerinin çıktı görüntüsü
-```
 
 ## Çalıştırma
 Gereksinim: **MySQL Server 8.0+** (MySQL Workbench ile birlikte kurulabilir).
@@ -34,7 +27,7 @@ Gereksinim: **MySQL Server 8.0+** (MySQL Workbench ile birlikte kurulabilir).
 
 **Yöntem 2 – MySQL Workbench:** Dosyaları sırasıyla (01 → 04) açıp çalıştırın.
 
-> **Uyarı:** `01_veritabani_olustur.sql` başında `DROP DATABASE IF EXISTS filo_takip` bulunur; aynı isimli veri tabanı varsa silinir.  
+> ⚠️ **Uyarı:** `01_veritabani_olustur.sql` başında `DROP DATABASE IF EXISTS filo_takip` bulunur; aynı isimli veri tabanı varsa silinir.  
 > **Not:** Ölçüm verileri `RAND()` ile üretildiği için Sorgu 1'deki km değerleri, Sorgu 3 ve Sorgu 6 sonuçları ve Test 6'daki kayıt numaraları her çalıştırmada değişebilir. Raporda verilen değerler bir çalıştırmanın çıktısıdır.
 
 ## Birim Testleri (`04_view_ve_testler.sql`)
@@ -48,4 +41,4 @@ Gereksinim: **MySQL Server 8.0+** (MySQL Workbench ile birlikte kurulabilir).
 | 6 | 120 °C motor sıcaklığı (TRIGGER) | Otomatik uyarı kaydı |
 
 ## Ek Bağlantılar
-- LinkedIn: https://lnkd.in/p/eEaYHQTD
+- 🔗 LinkedIn: https://lnkd.in/p/eEaYHQTD
