@@ -1,4 +1,4 @@
-# 🚗 Akıllı Filo Takibi ve Öngörücü Bakım – MySQL Veri Tabanı Projesi
+#  Akıllı Filo Takibi - MySQL Veri Tabanı Projesi
 
 ## Proje Hakkında
 Klasik araç takip otomasyonlarının aksine, IoT/telematik sensör verilerini (kilometre, hız, motor sıcaklığı, yakıt seviyesi, ani fren) işleyen ilişkisel bir veri tabanıdır. Motor sıcaklığı 110 °C'yi aşınca **trigger** otomatik uyarı üretir; bakım zamanı, riskli sürücü ve maliyet analizleri **8 SQL sorgusu** ve **2 view** ile raporlanır.
