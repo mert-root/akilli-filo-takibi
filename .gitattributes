@@ -1,0 +1,4 @@
+*.sql linguist-detectable=true
+*.bat linguist-detectable=true
+*.png linguist-vendored
+*.mwb linguist-vendored
